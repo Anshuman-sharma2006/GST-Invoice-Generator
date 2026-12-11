@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm install --include=dev",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://api-brown-tau-70.vercel.app/api/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

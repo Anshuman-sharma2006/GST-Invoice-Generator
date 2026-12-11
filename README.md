@@ -52,7 +52,7 @@ Vercel deploys monorepo apps as separate projects. This workspace has a config f
 
 In Vercel, import the same Git repository twice and configure the projects as follows:
 
-- **Frontend project:** set **Root Directory** to `apps/web`; set `NEXT_PUBLIC_API_URL` to the deployed API project's origin, without a trailing slash or `/api` suffix.
+- **Frontend project:** set **Root Directory** to `apps/web`; set `NEXT_PUBLIC_API_URL` to the deployed API project's origin, without a trailing slash or `/api` suffix. The frontend Vercel rewrite proxies browser `/api/*` requests through its own origin; update the rewrite destination in `apps/web/vercel.json` if your API deployment URL changes.
 - **API project:** set **Root Directory** to `apps/api`; set `MONGODB_URI` to your MongoDB connection string, `JWT_SECRET` to a private 32+ character secret, `WEB_ORIGIN` to the frontend's exact origin (scheme and host), and `NODE_ENV=production`.
 - Deploy the API first, then set its deployment URL as `NEXT_PUBLIC_API_URL` in the frontend project and redeploy the frontend.
 
