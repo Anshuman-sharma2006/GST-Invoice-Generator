@@ -1,0 +1,23 @@
+{
+  "name": "gst-invoice-generator",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @gst-invoice/api\" \"npm run dev -w @gst-invoice/web\"",
+    "seed": "npm run seed -w @gst-invoice/api",
+    "build": "npm run build -w @gst-invoice/api && npm run build -w @gst-invoice/web",
+    "typecheck": "npm run typecheck -w @gst-invoice/api && npm run typecheck -w @gst-invoice/web"
+  },
+  "overrides": {
+    "mongodb": "^7.9.0",
+    "postcss": "^8.5.35"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
