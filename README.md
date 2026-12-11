@@ -44,7 +44,7 @@ Open `http://localhost:3000` and sign in with one of these local-only demo accou
 
 To stop the apps, press `Ctrl+C` in the terminal running `npm run dev`.
 
-The web UI runs on port 3000 and the API on port 4000. `WEB_ORIGIN` is a comma-separated allowlist. For local frontend development against a hosted API, include both the production frontend origin and `http://localhost:3000`, for example `https://your-web.vercel.app,http://localhost:3000`. Configure `APP_URL` and `NEXT_PUBLIC_API_URL` for the relevant deployment. The API uses an HTTP-only session cookie and requires HTTPS in production.
+The web UI runs on port 3000 and the API on port 4000. `WEB_ORIGIN` is a comma-separated allowlist for direct API access. Next.js proxies browser `/api/*` requests to `NEXT_PUBLIC_API_URL`, so local and production browser requests use the same origin. Configure `APP_URL` and `NEXT_PUBLIC_API_URL` for the relevant deployment. The API uses an HTTP-only session cookie and requires HTTPS in production.
 
 ## Production deployment
 
@@ -52,8 +52,8 @@ Vercel deploys monorepo apps as separate projects. This workspace has a config f
 
 In Vercel, import the same Git repository twice and configure the projects as follows:
 
-- **Frontend project:** set **Root Directory** to `apps/web`; set `NEXT_PUBLIC_API_URL` to the deployed API project's origin, without a trailing slash or `/api` suffix. The frontend Vercel rewrite proxies browser `/api/*` requests through its own origin; update the rewrite destination in `apps/web/vercel.json` if your API deployment URL changes.
-- **API project:** set **Root Directory** to `apps/api`; set `MONGODB_URI` to your MongoDB connection string, `JWT_SECRET` to a private 32+ character secret, `WEB_ORIGIN` to a comma-separated list of exact allowed frontend origins (for example, `https://your-web.vercel.app,http://localhost:3000` when local testing is needed), and `NODE_ENV=production`.
+- **Frontend project:** set **Root Directory** to `apps/web`; set `NEXT_PUBLIC_API_URL` to the deployed API project's origin, without a trailing slash or `/api` suffix. Next.js proxies browser `/api/*` requests through the frontend origin, so the browser does not need cross-origin CORS access.
+- **API project:** set **Root Directory** to `apps/api`; set `MONGODB_URI` to your MongoDB connection string, `JWT_SECRET` to a private 32+ character secret, `WEB_ORIGIN` to a comma-separated list of exact allowed frontend origins for direct API access, and `NODE_ENV=production`.
 - Deploy the API first, then set its deployment URL as `NEXT_PUBLIC_API_URL` in the frontend project and redeploy the frontend.
 
 Use a managed MongoDB service. Since authentication uses secure cross-origin cookies, use custom domains under the same site (for example, `app.example.com` and `api.example.com`) for reliable browser behavior. Never use the seeded demo accounts in production.
