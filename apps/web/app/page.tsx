@@ -174,6 +174,22 @@ export default function Home() {
 function AuthScreen({ mode, setMode, onSuccess }: { mode: "login" | "register"; setMode: (mode: "login" | "register") => void; onSuccess: () => Promise<void> }) {
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  async function signInAsDemo(role: "owner" | "staff") {
+    setFormError("");
+    setSubmitting(true);
+    const credentials = {
+      owner: { email: "owner@ledgerly.demo", password: "DemoPass123!" },
+      staff: { email: "staff@ledgerly.demo", password: "DemoPass123!" },
+    }[role];
+    try {
+      await api("/auth/login", { method: "POST", body: JSON.stringify(credentials) });
+      await onSuccess();
+    } catch (reason) {
+      setFormError(reason instanceof Error ? reason.message : "Could not open the demo account.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setFormError(""); setSubmitting(true);
     const data = Object.fromEntries(new FormData(event.currentTarget).entries());
@@ -199,6 +215,14 @@ function AuthScreen({ mode, setMode, onSuccess }: { mode: "login" | "register"; 
         {mode === "register" && <><Field label="Business state" name="state" placeholder="e.g. Maharashtra" required /><Field label="GSTIN (optional)" name="gstin" placeholder="27ABCDE1234F1Z5" /></>}
         <button className="button button-dark auth-submit" disabled={submitting}>{submitting ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}<ArrowUpRight size={17} /></button>
       </form>
+      {mode === "login" && <div className="demo-access">
+        <div className="demo-heading"><span /> TRY A DEMO ACCOUNT <span /></div>
+        <div className="demo-buttons">
+          <button type="button" className="demo-button" disabled={submitting} onClick={() => signInAsDemo("owner")}><Building2 size={16} /><span>Demo as Owner</span><ArrowUpRight size={14} /></button>
+          <button type="button" className="demo-button" disabled={submitting} onClick={() => signInAsDemo("staff")}><Users size={16} /><span>Demo as Staff</span><ArrowUpRight size={14} /></button>
+        </div>
+        <p>Uses fictional sample business data.</p>
+      </div>}
       <p className="auth-switch">{mode === "login" ? "New to Ledgerly?" : "Already have an account?"} <button onClick={() => { setFormError(""); setMode(mode === "login" ? "register" : "login"); }}>{mode === "login" ? "Create an account" : "Sign in"}</button></p>
       <div className="auth-trust"><span><Check size={14} /> Your data stays yours</span><span><Check size={14} /> Built for GST billing</span></div>
     </div></div>

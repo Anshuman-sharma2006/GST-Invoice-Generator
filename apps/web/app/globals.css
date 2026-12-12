@@ -184,6 +184,15 @@ td strong{font-size:10px;color:#26352b;font-weight:600}
 .auth-form-wrap h2{font:700 23px Manrope,sans-serif;letter-spacing:-.8px;margin:9px 0 6px}
 .form-intro{font-size:11px;color:#8a958d;margin:0 0 23px}
 .auth-submit{width:100%;height:42px;margin-top:3px}
+.demo-access{margin-top:20px}
+.demo-heading{display:flex;align-items:center;gap:8px;color:#929d94;font-size:8px;font-weight:700;letter-spacing:.9px;white-space:nowrap}
+.demo-heading span{height:1px;flex:1;background:#e9ede9}
+.demo-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.demo-button{height:39px;min-width:0;display:flex;align-items:center;gap:7px;padding:0 9px;border:1px solid #e1e9e2;border-radius:7px;background:#fbfdfb;color:#34714c;font-size:9px;font-weight:600;white-space:nowrap}
+.demo-button:hover:not(:disabled){background:#f0f7f1;border-color:#cddfcf}
+.demo-button span{flex:1;text-align:left}
+.demo-button:disabled{cursor:wait}
+.demo-access>p{margin:8px 0 0;text-align:center;color:#99a29b;font-size:8px}
 .auth-switch{font-size:10px;text-align:center;color:#839087;margin:20px 0}
 .auth-switch button{border:0;background:none;color:#276a47;font-size:10px;font-weight:700;padding:0}
 .auth-trust{border-top:1px solid #edf0ed;padding-top:17px;display:flex;justify-content:center;gap:17px;color:#8b978e;font-size:8px}
